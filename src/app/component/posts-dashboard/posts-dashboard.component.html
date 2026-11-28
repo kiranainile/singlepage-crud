@@ -1,0 +1,27 @@
+
+<div class="row">
+    <div class="col-12">
+        <h1 class= "text-center">Add post
+            <button (click)="onPostAdd()"
+             mat-mini-fab color="accent" >
+                <mat-icon>add</mat-icon></button>
+        </h1>
+    </div>
+    <ng-container *ngIf="postsArr.length > 0; else noposts">
+        <div class="col-md-6 offset-md-3">
+        
+
+            <app-post-card  *ngFor="let post of postsArr"
+            [postObj]="post"
+            (postUpdated)="onPostUpdated($event)"
+            (postRemoved)="onPostRemove($event)"
+            ></app-post-card>
+        
+
+            
+        </div>
+    </ng-container>
+    <ng-template #noposts>
+        <p class="alert alert-info">no posts data...!!</p>
+    </ng-template>
+</div>
